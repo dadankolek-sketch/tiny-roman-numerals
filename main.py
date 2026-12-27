@@ -1,7 +1,4 @@
 import glob;d={}
-for n in range(1,4000):
- p='I'*n
- for a,b,c in'IVX','XLC','CDM','M  ':p=p.replace(a*5,b).replace(b+b,c).replace(b+a*4,a+c).replace(a*4,a+b)
- d[p]=j=str(n);d[j]=p
+for n in range(1,4000):p='I'*n;[p:=p.replace(a*10,c).replace(a*9,a+c).replace(a*5,b).replace(a*4,a+b)for a,b,c in('IVX','XLC','CDM')];d[p]=j=str(n);d[j]=p
 rows,=glob.glob('/input/*')
-open('/output/'+rows[7:-2]+'out','w').write('\n'.join(d.get(line.strip(),'INVALID')for line in open(rows)if line.strip()))
+open(rows.replace('in','out'),'w').write('\n'.join(d.get(x,'INVALID')for line in open(rows)if(x:=line.strip())))
